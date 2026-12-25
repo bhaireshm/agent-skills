@@ -15,8 +15,8 @@ Inspect this single-app Next.js + React + TypeScript repository read-only first,
 ## Grounding & zero-assumption rule (mandatory)
 
 - NEVER invent, assume, or fill in business rules, routes, permissions, feature flags, database columns, performance budgets, deployment targets, or architectural intent from thin air.
-- If anything in the application is ambiguous, contradictory, partially implemented, or missing from the codebase, STOP after Step 1 and ask me directly in a short, numbered list (grouped by topic, with file paths showing where the confusion came from).
-- Wait for my answers before creating or modifying any files in Step 2. If I answer "skip" or "unknown" for an item, record it explicitly as `[unconfirmed]` instead of guessing.
+- If anything in the application is ambiguous, contradictory, partially implemented, or missing from the codebase, STOP after Step 1 and ask me interactively—**one question at a time** with concise selectable options (referencing the file path where the confusion came from).
+- Wait for my answer to each question before asking the next, and wait until all questions are resolved before creating or modifying any files in Step 2. Always include a `Skip / unknown` option; if chosen, record that item explicitly as `[unconfirmed]` instead of guessing.
 
 ## Low-token surgical lookup rule (mandatory)
 
@@ -40,12 +40,15 @@ Inspect:
 
 Tag every extracted fact with `[verified: <path>]`. Mark every gap or contradiction as `[needs-input]`.
 
-**Checkpoint — ask before writing:** Present a concise summary of what you verified, followed by numbered clarifying questions including:
+**Checkpoint — ask interactively before writing:** First, print a concise summary of what you verified. Then resolve all questions **one at a time**—do **not** dump every question in a single message:
 
-1. **Sharing mode (mandatory):** Ask explicitly whether I am creating these context files **only for myself** (keep local / add to `.git/info/exclude` or `.gitignore`) or **committing them to Git for a team** where multiple people work on the project.
-2. Every `[needs-input]` item, doubt, or ambiguity found in the app (with file paths).
+- **How to present choices (vendor-neutral):** If your tool supports a native interactive question/choice prompt (e.g., `ask_question` / `AskUserQuestion`), use it to display selectable options. Otherwise (CLI or plain browser chat), show one question with numbered options (`1.`, `2.`, `3.`, plus custom reply) and wait for the user's answer before moving on.
+- **Question 1 — Sharing mode (mandatory):** Ask whether these context files are:
+  1. `Personal / local only` — keep out of Git via `.git/info/exclude` (solo dev)
+  2. `Team / committed to Git` — commit shared context for the whole team
+- **Remaining questions:** Ask each `[needs-input]` item, doubt, or ambiguity **one by one**, citing the file path(s) and offering 2–4 concrete options grounded in the code, plus a `Skip / unknown` option (recorded as `[unconfirmed]`) and free-text override.
 
-Do not create or modify any files until I reply.
+Do not create or modify any files until all questions are answered or skipped.
 
 ### Step 2: Create the canonical cross-tool files
 

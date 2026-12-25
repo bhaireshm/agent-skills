@@ -22,23 +22,27 @@ Use create-project-context to audit this repo and set up AGENTS.md and .ai/.
 
 - **Plain browser chat:** Upload `skills/create-project-context/SKILL.md` along with `package.json`, `tsconfig.json`, `next.config.*`, and your folder tree (never upload `.env*`, keys, certs, dumps, or tenant/customer data).
 
-## Step 2: Answer the checkpoint questions
+## Step 2: Answer the checkpoint questions interactively
 
-The skill stops before writing any files and lists verified facts alongside numbered questions:
-
-```text
-1. Sharing mode: personal-local (.git/info/exclude) or team-committed?
-2. [needs-input] src/lib/auth.ts — Are admin routes gated by role name or permission key?
-3. [needs-input] src/config/flags.ts — Is featureX still active or scheduled for removal?
-```
-
-Reply concisely (write `skip` or `unknown` for anything you want tagged `[unconfirmed]`):
+The skill stops before writing any files, prints a brief summary of verified facts, and then walks through questions **one at a time** with selectable options (using your tool's interactive prompt UI if supported, or numbered choices in plain chat):
 
 ```text
-1. team-committed
-2. Permission key checked on the server before rendering protected views.
-3. skip
+Question 1 — Sharing mode:
+  1. Personal / local only (.git/info/exclude)
+  2. Team / committed to Git
 ```
+
+After you pick an option, it asks the next `[needs-input]` item with concrete options grounded in your repo (plus `Skip / unknown` to tag it `[unconfirmed]`, or a custom reply):
+
+```text
+Question 2 — src/lib/auth.ts: How are admin routes gated?
+  1. Permission key checked on the server
+  2. Role name checked in middleware
+  3. Both role and permission key
+  4. Skip / unknown (mark [unconfirmed])
+```
+
+It repeats until every ambiguity is resolved, and only writes files afterward.
 
 ## Step 3: Review generated output
 
