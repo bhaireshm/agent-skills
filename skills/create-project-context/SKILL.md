@@ -9,7 +9,7 @@ Inspect this single-app Next.js + React + TypeScript repository read-only first,
 
 ## Security & privacy hard rule (read first)
 
-- NEVER read, quote, summarize, or copy contents from `.env`, `.env.*` (except `.env.example` key names with blank values), `*.pem`, `*.key`, `*.p12`, `*.crt`, `secrets/`, service-account JSONs, auth/session cookies, local database dumps, or tenant/customer data exports.
+- NEVER read, quote, summarize, or copy contents from `.env`, `.env.*`, `*.pem`, `*.key`, `*.p12`, `*.crt`, `secrets/`, service-account JSONs, auth/session cookies, local database dumps, or tenant/customer data exports.
 - Never write API keys, tokens, connection strings, tenant IDs, emails, or real customer/staff records into `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, or `.ai/**`.
 
 ## Grounding & zero-assumption rule (mandatory)
@@ -36,7 +36,7 @@ Inspect:
 1. Router mode (App Router vs Pages Router), `src/` layout, `package.json` scripts, `tsconfig.json`, `next.config.*`, and exact dev, build, typecheck, lint, test, and DB migration commands.
 2. Exact file paths and exported symbol names for small targeted edits (navigation/route config, feature flags, permission guards, toggle/form callbacks, global CSS/mobile overrides, hooks, and DB clients).
 3. Auth/session verification, server vs. client component boundaries (`"use client"`), data-fetching/caching patterns (avoiding redundant auth/settings round-trips and client double-fetching), database schema/migrations, and environment variable key names referenced via `process.env.*` (names only, never values).
-4. Existing `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.agents/`, `.claude/`, `.gemini/`, `.gitignore`, and `git log -n 15 --oneline`.
+4. Existing `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.agents/`, `.claude/`, `.gemini/`, and `.gitignore`.
 
 Tag every extracted fact with `[verified: <path>]`. Mark every gap or contradiction as `[needs-input]`.
 
@@ -75,7 +75,7 @@ Use plain Markdown (no vendor-only frontmatter), zero duplicated rules, and obey
 2. Thin tool shims (do not copy rules into these):
    - `CLAUDE.md`: `@AGENTS.md`, plus a 2-line note that `AGENTS.md` is canonical and must stay synced at task completion.
    - `GEMINI.md`: `@./AGENTS.md`, plus the same 2-line note.
-   - `.gemini/settings.json`: merge `"context": { "fileName": ["AGENTS.md", "GEMINI.md"] }` while keeping existing keys intact.
+   - `.gemini/settings.json` (do not edit automatically): print the suggested snippet `"context": { "fileName": ["AGENTS.md", "GEMINI.md"] }` for the user to add manually if needed.
 
 3. `.ai/maps/` (<= 80 lines each — lazy-loaded surgical lookup tables for minute changes)
    - `codebase-index.md`: `Minute change / UI element / logic | Exact file path | Exported symbol / selector | What to edit` (covers nav, filters, toggles, modals, forms, hooks, CSS overrides, auth, DB).

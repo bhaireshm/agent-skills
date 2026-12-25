@@ -9,7 +9,7 @@ Apply one small bugfix or UI tweak with minimal token usage across Codex, Claude
 
 ## Security hard rule
 
-- Never read, quote, or copy `.env`, `.env.*` (except `.env.example` key names with blank values), `*.pem`, `*.key`, `*.p12`, `*.crt`, `secrets/`, service-account JSONs, cookies, DB dumps, or tenant/PII exports.
+- Never read, quote, or copy `.env`, `.env.*`, `*.pem`, `*.key`, `*.p12`, `*.crt`, `secrets/`, service-account JSONs, cookies, DB dumps, or tenant/PII exports.
 - Never write secrets, tokens, connection strings, tenant IDs, or emails into code or `.ai/**`.
 
 ## Steps
