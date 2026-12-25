@@ -1,9 +1,9 @@
 ---
-name: project-context-creator
+name: create-project-context
 description: Audit a Next.js + React + TypeScript repo read-only, ask about gaps and sharing mode, then create or refresh low-token AGENTS.md, tool shims, and .ai/ maps, memory, rules, and feature docs.
 ---
 
-# Project context creator
+# Create Project Context
 
 Inspect this single-app Next.js + React + TypeScript repository read-only first, then create a vendor-neutral, ultra-low-token memory, lookup-map, rules, and living-documentation system that works identically across Codex, Claude Code, Gemini CLI, Google Antigravity, and plain browser chats.
 

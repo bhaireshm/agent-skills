@@ -1,13 +1,37 @@
 {
-  "name": "agent-skills",
+  "name": "bhaireshm",
+  "description": "Low-token, vendor-neutral AGENTS.md context bootstrapper and surgical-edit workflow for Next.js + React + TypeScript",
   "owner": {
     "name": "bhaireshm"
   },
   "plugins": [
     {
-      "name": "project-context-creator",
+      "name": "context-kit",
       "source": "./",
-      "description": "Low-token cross-tool AGENTS.md and .ai/ context bootstrapper for Next.js + React + TypeScript"
+      "description": "Low-token AGENTS.md context bootstrapper and surgical-edit workflow",
+      "strict": false,
+      "skills": [
+        "./skills/create-project-context",
+        "./skills/surgical-edit"
+      ]
+    },
+    {
+      "name": "create-project-context",
+      "source": "./",
+      "description": "Low-token cross-tool AGENTS.md and .ai/ context bootstrapper for Next.js + React + TypeScript",
+      "strict": false,
+      "skills": [
+        "./skills/create-project-context"
+      ]
+    },
+    {
+      "name": "surgical-edit",
+      "source": "./",
+      "description": "Minimal single-file bugfix and UI tweak skill using AGENTS.md and .ai/maps/codebase-index.md",
+      "strict": false,
+      "skills": [
+        "./skills/surgical-edit"
+      ]
     }
   ]
 }
