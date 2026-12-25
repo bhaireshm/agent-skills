@@ -21,7 +21,7 @@ Inspect this single-app Next.js + React + TypeScript repository read-only first,
 ## Low-token surgical lookup rule (mandatory)
 
 - Design every file so an agent can handle a tiny change (one button, CSS rule, filter, toggle, permission check, column, or callback) by reading at most 2–3 small files instead of scanning the repo.
-- Use terse one-line bullets and compact tables (`Key | Value` or `Target | File | Symbol / Line`). No prose paragraphs, no pasted code blocks, no duplicated rules across files.
+- Use terse one-line bullets and compact, **unpadded** Markdown tables (`Key | Value` or `Target | File | Symbol / Line` — never pad cells with alignment spaces). No prose paragraphs, no pasted code blocks, no duplicated rules across files.
 - Hard line caps:
   - `AGENTS.md`: <= 110 lines (always loaded)
   - `.ai/memory/current-state.md`: <= 70 lines (loaded at session start)
