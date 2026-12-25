@@ -4,7 +4,7 @@ Low-token, vendor-neutral agent skills for single-app Next.js + React + TypeScri
 
 ## Skills
 
-- **`create-project-context`** ([usage guide](skills/create-project-context/USAGE.md)): Audits a repo read-only, confirms gaps and sharing mode (`personal-local` vs. `team-committed`), then creates `AGENTS.md`, thin `CLAUDE.md` / `GEMINI.md` shims, lazy-loaded `.ai/maps/` lookup tables, `.ai/memory/`, `.ai/rules/`, and `.ai/features/` (and prints an optional `.gemini/settings.json` snippet).
+- **`create-project-context`** ([usage guide](skills/create-project-context/USAGE.md)): Audits a repo read-only, walks through gaps interactively, then creates a single canonical `AGENTS.md` plus lazy-loaded `.ai/maps/` lookup tables, `.ai/memory/`, `.ai/rules/`, and `.ai/features/` (merges existing `CLAUDE.md` / `GEMINI.md` into `AGENTS.md` only with your permission).
 - **`surgical-edit`** ([usage guide](skills/surgical-edit/USAGE.md)): Applies a minimal single-file bugfix or UI tweak by reading only `AGENTS.md`, `.ai/maps/codebase-index.md`, and the target file.
 
 ## Install

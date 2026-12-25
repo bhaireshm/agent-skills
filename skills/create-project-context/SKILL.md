@@ -1,6 +1,6 @@
 ---
 name: create-project-context
-description: Audit a Next.js + React + TypeScript repo read-only, ask about gaps and sharing mode, then create or refresh low-token AGENTS.md, tool shims, and .ai/ maps, memory, rules, and feature docs.
+description: Audit a Next.js + React + TypeScript repo read-only, ask about gaps interactively, then create or refresh a single canonical AGENTS.md and low-token .ai/ maps, memory, rules, and feature docs.
 ---
 
 # Create Project Context
@@ -10,7 +10,7 @@ Inspect this single-app Next.js + React + TypeScript repository read-only first,
 ## Security & privacy hard rule (read first)
 
 - NEVER read, quote, summarize, or copy contents from `.env`, `.env.*`, `*.pem`, `*.key`, `*.p12`, `*.crt`, `secrets/`, service-account JSONs, auth/session cookies, local database dumps, or tenant/customer data exports.
-- Never write API keys, tokens, connection strings, tenant IDs, emails, or real customer/staff records into `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, or `.ai/**`.
+- Never write API keys, tokens, connection strings, tenant IDs, emails, or real customer/staff records into `AGENTS.md` or `.ai/**`.
 
 ## Grounding & zero-assumption rule (mandatory)
 
@@ -46,6 +46,10 @@ Tag every extracted fact with `[verified: <path>]`. Mark every gap or contradict
 - **Question 1 — Sharing mode (mandatory):** Ask whether these context files are:
   1. `Personal / local only` — keep out of Git via `.git/info/exclude` (solo dev)
   2. `Team / committed to Git` — commit shared context for the whole team
+- **Existing `CLAUDE.md` / `GEMINI.md` (only if found):** Ask whether to merge their existing rules into the single `AGENTS.md` file:
+  1. `Merge into AGENTS.md` — combine unique non-secret rules into `AGENTS.md` (keep existing files untouched unless I ask to remove/replace them)
+  2. `Leave separate` — leave existing `CLAUDE.md` / `GEMINI.md` untouched
+  3. `Skip / unknown` — do not merge yet
 - **Remaining questions:** Ask each `[needs-input]` item, doubt, or ambiguity **one by one**, citing the file path(s) and offering 2–4 concrete options grounded in the code, plus a `Skip / unknown` option (recorded as `[unconfirmed]`) and free-text override.
 
 Do not create or modify any files until all questions are answered or skipped.
@@ -75,10 +79,9 @@ Use plain Markdown (no vendor-only frontmatter), zero duplicated rules, and obey
        5. Update or add `.ai/rules/<topic>.md` when a recurring rule appears; promote to `AGENTS.md` only if needed on every task (trimming stale lines to stay <= 110 lines).
        6. Confirm no secrets or sensitive files are staged or referenced, respect the chosen sharing mode (`personal-local` vs `team-committed`), and list every modified/created context file in the final response.
 
-2. Thin tool shims (do not copy rules into these):
-   - `CLAUDE.md`: `@AGENTS.md`, plus a 2-line note that `AGENTS.md` is canonical and must stay synced at task completion.
-   - `GEMINI.md`: `@./AGENTS.md`, plus the same 2-line note.
-   - `.gemini/settings.json` (do not edit automatically): print the suggested snippet `"context": { "fileName": ["AGENTS.md", "GEMINI.md"] }` for the user to add manually if needed.
+2. Existing instruction files (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`):
+   - **Do NOT create `CLAUDE.md`, `GEMINI.md`, or `.gemini/settings.json` by default**—use a single canonical `AGENTS.md` across tools.
+   - If `CLAUDE.md` or `GEMINI.md` already exists, **ask for the user's permission first** before merging: extract their unique, non-secret rules into `AGENTS.md` (staying <= 110 lines), and do not delete or overwrite the old file(s) without explicit approval.
 
 3. `.ai/maps/` (<= 80 lines each — lazy-loaded surgical lookup tables for minute changes)
    - `codebase-index.md`: `Minute change / UI element / logic | Exact file path | Exported symbol / selector | What to edit` (covers nav, filters, toggles, modals, forms, hooks, CSS overrides, auth, DB).

@@ -1,6 +1,6 @@
 # Usage: `create-project-context`
 
-Bootstraps a low-token, vendor-neutral context setup (`AGENTS.md`, tool shims, and `.ai/` lookup maps, memory, rules, and feature docs) for a single-app Next.js + React + TypeScript repository.
+Bootstraps a low-token, vendor-neutral context setup (a single canonical `AGENTS.md` and `.ai/` lookup maps, memory, rules, and feature docs) for a single-app Next.js + React + TypeScript repository. It does not create `CLAUDE.md` or `GEMINI.md` by default; if they already exist, it asks permission before merging their rules into `AGENTS.md`.
 
 ## When to use
 
@@ -50,9 +50,6 @@ After you reply, the skill writes plain Markdown files within the line caps (`AG
 
 ```text
 AGENTS.md (84/110)
-CLAUDE.md (3 lines)
-GEMINI.md (3 lines)
-.gemini/settings.json (suggested snippet printed — not edited automatically)
 .ai/maps/codebase-index.md (38/80)
 .ai/maps/schema-and-migrations.md (32/80)
 .ai/maps/routes-flags-and-permissions.md (26/80)
