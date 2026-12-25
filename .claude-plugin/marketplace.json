@@ -1,0 +1,13 @@
+{
+  "name": "agent-skills",
+  "owner": {
+    "name": "bhaireshm"
+  },
+  "plugins": [
+    {
+      "name": "project-context-creator",
+      "source": "./",
+      "description": "Low-token cross-tool AGENTS.md and .ai/ context bootstrapper for Next.js + React + TypeScript"
+    }
+  ]
+}
